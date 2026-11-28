@@ -1,113 +1,152 @@
-# Titanic Data Engineering and Analytics Project
+# Titanic Data Engineering and Analytics Pipeline
 
 ## Project Overview
 
 This project demonstrates an end-to-end data engineering and analytics workflow using the Titanic passenger dataset.
 
-The project covers data inspection, data cleaning, Python-based data processing, PostgreSQL database integration, and interactive dashboard development using Metabase.
+It covers data inspection, data cleaning, PostgreSQL database integration, SQL-based analysis, and interactive data visualization using Metabase.
 
-The objective is to transform raw passenger data into structured, analysis-ready information and use SQL and business intelligence visualizations to uncover patterns associated with passenger survival.
+The project transforms raw passenger data into a structured dataset that can be queried and used to generate meaningful analytical insights.
 
 ## Project Objectives
 
-- Inspect and understand the structure and quality of raw Titanic data.
-- Identify and handle missing values and inconsistencies.
-- Clean and prepare data using Python.
-- Load processed data into PostgreSQL.
+- Inspect and understand raw datasets using Python.
+- Identify and handle missing values and data quality issues.
+- Clean and prepare data for database storage.
+- Load structured data into PostgreSQL.
 - Perform analytical queries using SQL.
-- Build interactive visualizations and dashboards with Metabase.
-- Communicate findings through data-driven insights.
+- Build interactive dashboards and visualizations using Metabase.
+- Demonstrate a reproducible data engineering workflow.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Data inspection and cleaning |
-| Pandas | Data manipulation and preprocessing |
+| Python | Data processing and automation |
+| Pandas | Data inspection and cleaning |
 | PostgreSQL | Relational database storage |
-| SQL | Data analysis and querying |
-| Metabase | Data visualization and dashboard development |
-| Docker | Running Metabase |
+| SQL | Data querying and analysis |
+| Metabase | Data visualization and dashboards |
+| Docker | Containerization |
 | Git and GitHub | Version control and project hosting |
 
 ## Project Structure
 
 ```text
-titanic_project/
+titanic-data-engineering-pipeline/
 │
-├── README.md
+├── metabase_data/
+│   ├── Passenger Distribution by Class.png
+│   ├── Passenger Survival Comparison.png
+│   ├── Survival Rate by Age Group.png
+│   ├── Survival Rate by Embarkation Port.png
+│   ├── Survival Rate by Family Size.png
+│   ├── Survival Rate by Fare Category.png
+│   ├── Survival Rate by Passenger Class.png
+│   └── Survival by Gender.png
+│
 ├── clean_data.py
 ├── inspect_data.py
 ├── load_data.py
 ├── push_to_postgres.py
-│
 ├── titanic.csv
 ├── titanic_cleaned_data.csv
-│
-└── metabase_data/
-        └── dashboard screenshots
+├── README.md
+└── .gitignore
 ```
 
-## Project Workflow
+## Data Pipeline
 
 ### 1. Data Inspection
 
-The raw Titanic dataset is inspected to understand:
+The raw Titanic dataset was inspected using Python and Pandas to understand:
 
-- Number of records and columns.
+- Dataset dimensions and structure.
 - Data types.
 - Missing values.
 - Duplicate records.
-- General statistical summaries.
-
-Script: `inspect_data.py`
+- Unique categorical values.
+- Descriptive statistics.
 
 ### 2. Data Cleaning
 
-Python is used to prepare the dataset for analysis.
+The dataset was cleaned using Pandas.
 
-The cleaning process is implemented in:
+The process included:
 
-`clean_data.py`
-
-The cleaned dataset is saved as:
-
-`titanic_cleaned_data.csv`
+- Handling missing values.
+- Correcting data types.
+- Preparing columns for analysis.
+- Exporting the cleaned dataset to CSV.
 
 ### 3. Database Integration
 
-PostgreSQL is used to store and manage the processed Titanic dataset.
+PostgreSQL was used to store the cleaned Titanic dataset.
 
-The project includes scripts for loading and transferring data into PostgreSQL:
+Python scripts were developed to support data loading and database integration.
 
-- `load_data.py`
-- `push_to_postgres.py`
+### 4. SQL Analytics
 
-### 4. SQL Analysis
-
-SQL queries are used to investigate passenger survival patterns, including:
+SQL queries were used to investigate passenger survival patterns, including:
 
 - Overall survival and death counts.
-- Overall survival rate.
-- Survival by gender.
-- Survival by passenger class.
-- Survival by age group.
-- Survival by embarkation port.
-- Survival by family size.
-- Survival by fare category.
-- Survival by gender and passenger class.
+- Survival rates by gender.
+- Survival rates by passenger class.
+- Survival rates by age group.
+- Survival rates by embarkation port.
+- Survival rates by family size.
+- Survival rates by fare category.
+- Survival patterns across gender and passenger class.
 - Passenger distribution by class.
-- Dataset missing-value analysis.
+- Missing-value analysis.
 
-### 5. Data Visualization with Metabase
+### 5. Data Visualization
 
-Metabase is used to build interactive visualizations and a Titanic Analytics Dashboard.
+Metabase was used to create visualizations and dashboards to communicate analytical findings.
 
-The dashboard presents key performance indicators, passenger survival comparisons, and demographic analysis.
+## Dashboard Screenshots
+
+The following screenshots showcase selected visualizations created in Metabase.
+
+### Passenger Survival Comparison
+
+![Passenger Survival Comparison](metabase_data/Metabase-Titanic Passenger Survival Comparison-28_11_2026, 13_43_12.png)
+
+### Survival by Gender
+
+![Survival by Gender](metabase_data/Metabase-Titanic Survival by Gender-28_11_2026, 13_43_18.png)
+
+### Survival Rate by Passenger Class
+
+![Survival Rate by Passenger Class](metabase_data/Metabase-Titanic Survival Rate by Passenger Class.-28_11_2026, 13_43_26.png)
+
+### Survival Rate by Age Group
+
+![Survival Rate by Age Group](metabase_data/Metabase-Titanic Survival Rate by Age Group-28_11_2026, 13_44_45.png)
+
+### Survival Rate by Fare Category
+
+![Survival Rate by Fare Category](metabase_data/Metabase-Titanic Survival Rate by Fare Category-28_11_2026, 13_44_06.png)
+
+### Survival Rate by Embarkation Port
+
+![Survival Rate by Embarkation Port](metabase_data/Metabase-Titanic Survival Rate by Embarkation Port-28_11_2026, 13_45_07.png)
+
+### Survival Rate by Family Size
+
+![Survival Rate by Family Size](metabase_data/Metabase-Titanic Survival Rate by Family Size-28_11_2026, 13_44_58.png)
+
+### Passenger Distribution by Class
+
+![Passenger Distribution by Class](metabase_data/Metabase-Titanic Passenger Distribution by Class-28_11_2026, 13_44_52.png)
+
+### Additional Passenger Class Visualization
+
+![Passenger Class Analysis](metabase_data/Metabase-Titanic Survival Rate by Passenger Class.-28_11_2026, 13_45_13.png)
 
 ## Key Findings
 
-The standard Titanic dataset contains 891 passenger records.
+The Titanic dataset contains 891 passenger records.
 
 | Metric | Result |
 |---|---:|
@@ -116,79 +155,108 @@ The standard Titanic dataset contains 891 passenger records.
 | Deaths | 549 |
 | Overall survival rate | 38.38% |
 
-Further analysis investigates how survival rates vary across gender, passenger class, age, family size, fare categories, and embarkation ports.
+The analysis provides insights into how passenger characteristics such as gender, age, passenger class, fare, and family size relate to survival outcomes.
 
-## Dashboard Screenshots
+## Installation and Setup
 
-Screenshots of the Metabase visualizations and dashboard are available in the `metabase_data/` directory.
+### Prerequisites
 
-## How to Run the Project
+Before running this project, ensure you have installed:
 
-### 1. Clone the repository
+- Python 3
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/titanic_project.git
-cd titanic_project
+git clone https://github.com/oseisylvester17/titanic-data-engineering-pipeline.git
 ```
 
-### 2. Create a Python virtual environment
+### 2. Navigate into the Project Directory
+
+```bash
+cd titanic-data-engineering-pipeline
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python3 -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+On Ubuntu/Linux:
+
+```bash
 source venv/bin/activate
 ```
 
-### 3. Install the project dependencies
+### 5. Install Required Packages
 
-Install the dependencies required by the Python scripts.
+```bash
+pip install pandas sqlalchemy psycopg2-binary
+```
 
-### 4. Run the data inspection script
+### 6. Run the Python Scripts
+
+Inspect the dataset:
 
 ```bash
 python inspect_data.py
 ```
 
-### 5. Run the data cleaning script
+Clean the dataset:
 
 ```bash
 python clean_data.py
 ```
 
-### 6. Load the data into PostgreSQL
+Run the database loading script:
 
-Configure your PostgreSQL connection details securely, then run the relevant loading scripts.
+```bash
+python load_data.py
+```
 
-### 7. Connect Metabase
+Run the PostgreSQL integration script:
 
-Connect Metabase to the PostgreSQL database and execute the SQL analyses to reproduce the dashboard.
+```bash
+python push_to_postgres.py
+```
 
-## Learning Outcomes
+**Note:** Configure your PostgreSQL database connection details before running the database scripts. Do not publish database passwords or other credentials.
 
-This project demonstrates practical experience in:
+## Skills Demonstrated
 
-- Python-based data processing.
-- Data quality assessment and cleaning.
-- Relational database management.
-- SQL aggregation and analytical queries.
+- Python programming.
+- Data inspection and preprocessing.
+- Data quality management.
+- Relational database concepts.
 - PostgreSQL integration.
-- Business intelligence and dashboard development.
-- End-to-end data workflow development.
+- SQL analytics.
+- Data visualization.
+- Dashboard development.
+- Git and GitHub version control.
+- Reproducible data workflows.
 
 ## Future Improvements
 
-- Automate the data pipeline using Apache Airflow or Prefect.
-- Introduce dbt for SQL transformation and data modelling.
-- Containerize the complete application using Docker Compose.
-- Implement automated data quality checks.
-- Add more advanced statistical and predictive analyses.
+- Automate the pipeline with Apache Airflow or Prefect.
+- Introduce dbt for SQL-based transformations.
+- Implement data validation and quality checks.
+- Containerize the complete pipeline using Docker Compose.
+- Build automated reporting and monitoring.
 
 ## Author
 
-Sylvester Osei
+**Sylvester Osei**
 
-BSc Statistical Data Science (First Class Honours)
+BSc Statistical Data Science (First Class Honours)  
 University of Mines and Technology (UMaT), Ghana
 
+GitHub: [oseisylvester17](https://github.com/oseisylvester17)
 
-Interests: Data Engineering and Analytics, Data Science.
+## Acknowledgements
 
+The Titanic dataset is a widely used educational dataset for data analysis and machine learning practice. This project uses it to demonstrate practical data engineering and analytics concepts.
