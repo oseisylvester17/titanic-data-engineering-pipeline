@@ -1,5 +1,21 @@
+# Python virtual environments
 venv/
+.venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# System files
 .DS_Store
-*.csv
+
+# Logs
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

@@ -38,10 +38,10 @@ titanic_data["embarked"] =  titanic_data["embarked"].fillna(most_common_embark)
 # change datatypes
 titanic_data["passengerid"] = titanic_data["passengerid"].astype(int)
 titanic_data["survived"] = titanic_data["survived"].astype(int)
-titanic_data["pclass"] = titanic_data["survived"].astype(int)
+titanic_data["pclass"] = titanic_data["pclass"].astype(int)
 titanic_data["sibsp"] = titanic_data["sibsp"].astype(int)
 titanic_data["parch"] = titanic_data["parch"].astype(int)
-titanic_data["age"] = titanic_data["age"].astype(int)
+titanic_data["age"] = titanic_data["age"].astype(float)
 titanic_data["fare"] = titanic_data["fare"].astype(float)
 
 # check result
@@ -57,5 +57,5 @@ print("\nFirst 5 cleaned rows")
 print(titanic_data.head(5))
 
 # saved clean data
-titanic_data.to_csv("titanic_cleaned_data.csv")
+titanic_data.to_csv("titanic_cleaned_data.csv", index=False)
 print("\nClean file saved as titanic_cleaned_data.csv")
